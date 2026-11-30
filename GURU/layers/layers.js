@@ -1,0 +1,38 @@
+var wms_layers = [];
+var baseLayer = new ol.layer.Group({
+    'title': '',
+    layers: [
+new ol.layer.Tile({
+    'title': 'OSM DE',
+    'type': 'base',
+    source: new ol.source.XYZ({
+        url: 'http://tile.openstreetmap.de/tiles/osmde/{z}/{x}/{y}.png',
+        attributions: [new ol.Attribution({html: '&copy; <a href="http://openstreetmap.org">OpenStreetMap</a> contributors,<a href="http://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>'})]
+    })
+})
+]
+});
+var format_Guru_0 = new ol.format.GeoJSON();
+var features_Guru_0 = format_Guru_0.readFeatures(json_Guru_0, 
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
+var jsonSource_Guru_0 = new ol.source.Vector({
+    attributions: [new ol.Attribution({html: '<a href=""></a>'})],
+});
+jsonSource_Guru_0.addFeatures(features_Guru_0);var lyr_Guru_0 = new ol.layer.Vector({
+                declutter: true,
+                source:jsonSource_Guru_0, 
+                style: style_Guru_0,
+    title: 'Guru<br />\
+    <img src="styles/legend/Guru_0_0.png" /> Sedikit<br />\
+    <img src="styles/legend/Guru_0_1.png" /> Sedang<br />\
+    <img src="styles/legend/Guru_0_2.png" /> Banyak<br />'
+        });
+
+lyr_Guru_0.setVisible(true);
+var layersList = [baseLayer,lyr_Guru_0];
+lyr_Guru_0.set('fieldAliases', {'LUASWH': 'LUASWH', 'WADMKK': 'WADMKK', 'Guru': 'Guru', });
+lyr_Guru_0.set('fieldImages', {'LUASWH': 'TextEdit', 'WADMKK': 'TextEdit', 'Guru': 'TextEdit', });
+lyr_Guru_0.set('fieldLabels', {'LUASWH': 'inline label', 'WADMKK': 'inline label', 'Guru': 'inline label', });
+lyr_Guru_0.on('precompose', function(evt) {
+    evt.context.globalCompositeOperation = 'normal';
+});
